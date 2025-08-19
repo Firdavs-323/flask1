@@ -1,0 +1,108 @@
+:root {
+  --bg: #0f172a;
+  --card: #111827;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --accent: #60a5fa;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); }
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(17, 24, 39, 0.8);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.site-header .container { min-height: 64px; }
+
+.brand {
+  font-weight: 700;
+  letter-spacing: .3px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 1.2rem;
+  padding: 10px 0;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav a {
+  display: inline-block;
+  padding: 10px 14px;
+  text-decoration: none;
+  color: var(--muted);
+  border-radius: 12px;
+  transition: transform .15s ease, color .15s ease, background .15s ease;
+}
+
+.nav a:hover { color: var(--text); background: rgba(148,163,184,.12); transform: translateY(-1px); }
+.nav a.active { color: var(--text); background: rgba(96,165,250,.18); outline: 1px solid rgba(96,165,250,.35); }
+
+.nav-toggle { display: none; }
+
+.burger {
+  margin-left: auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: rgba(148,163,184,.12);
+  transition: background .15s ease;
+}
+.burger:hover { background: rgba(148,163,184,.18); }
+.burger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text);
+  position: relative;
+}
+.burger span::before,
+.burger span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 22px;
+  height: 2px;
+  background: var(--text);
+}
+.burger span::before { top: -7px; }
+.burger span::after  { top: 7px; }
+
+.content { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .container { justify-content: space-between; }
+  .burger { display: inline-flex; }
+  .nav {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: rgba(17, 24, 39, 0.98);
+    border-bottom: 1px
